@@ -20,18 +20,6 @@ During the investigation, I explored the interaction between the operator launch
 
 This led to the development of a lightweight Android TV application that provides on-demand control over ADB debugging.
 
-### What I Built
-
-The Tata Play ADB Enabler is a simple Android TV application designed specifically for the device.
-
-Key features include:
-
-- On-demand ADB enable and disable controls.
-- Real-time ADB status monitoring.
-- A two-button interface optimized for Android TV remote navigation.
-- ADB disabled by default after reboot.
-- USB debugging support for connecting the set-top box to a workstation.
-
 ### Technical Work
 
 This project involved:
