@@ -1,82 +1,68 @@
-# Installation Guide
+# Installation & Usage Guide
 
-## Tata Play Binge ADB Enabler
+This guide explains how to install and use **Tata Play ADB Enabler** on a compatible Tata Play Binge+ Android TV set-top box.
 
-This guide explains how to install and use Tata Play ADB Enabler on a compatible Tata Play Binge+ Android TV Set-Top Box.
+## 1. Requirements
 
-### 1. Device Requirements
+- **Device:** Tata Play Binge+ (`Technicolor usw4026tat`, Android 11 / API 30)
+- **Hardware:**
+  - A USB flash drive (for initial sideloading)
+  - A **USB-A male-to-male cable** to connect the set-top box to your workstation
+- **Workstation:** Android Platform Tools (`adb`) installed
 
-| Component | Requirement |
-|---|---|
-| Device | Tata Play Binge+ |
-| Model | Technicolor usw4026tat |
-| Operating System | Android 11 |
-| API Level | 30 |
-| Application Version | v5.2 |
+> **Note:** Wireless Debugging is omitted by the OEM firmware on this device, so ADB requires a wired USB connection.
 
-Compatibility with other Android TV devices is not guaranteed.
+## 2. Obtain the APK
 
-### 2. Download
+- Check [GitHub Releases](https://github.com/GhostInTheRepo-exe/TataPlay_Binge_ADB_Enabler/releases) for the latest release APK, or download `TataPlayAdbTrigger.apk` from the repository root.
+- Alternatively, build from source using `python3 app/compile_and_package.py`.
 
-Download the application APK from the repository's [GitHub Releases](https://github.com/GhostInTheRepo-exe/TataPlay_Binge_ADB_Enabler/releases).
+## 3. Sideload the Application
 
-If no release is available, check the repository for the installation package.
+1. Copy `TataPlayAdbTrigger.apk` onto a USB flash drive.
+2. Plug the flash drive into the set-top box (while USB mode is still in its default **Host** mode).
+3. Open a file manager on the set-top box, select the APK, and allow installation from unknown sources if prompted.
+4. Complete the installation.
 
-### 3. Install the Application
+## 4. Switch USB Mode to Client (Required for PC Connection)
 
-1. Download the APK to your workstation or USB storage.
-2. Transfer the APK to your set-top box.
-3. Enable installation from the relevant unknown-app source, if required by the device.
-4. Open the APK using a compatible file manager.
-5. Follow the on-screen installation instructions.
+By default, the USB port operates in **Host** mode (for flash drives). You must switch it to **Client** mode before your PC can detect the box over ADB:
 
-Only install APK files obtained from the official project repository.
+1. Open **Settings** -> **Device Preferences** -> **Developer Options**.
+2. Locate **Change USB Mode** and set it to **Client** (`persist.sys.usb.config.mode = client`).
 
-### 4. Enable ADB Debugging
+*(If you need to read USB flash drives again later, switch this setting back to **Host**.)*
 
-1. Launch Tata Play ADB Enabler.
-2. Use the **Enable ADB** option.
-3. Connect the set-top box to your workstation using a supported USB connection.
-4. Verify the connection using the Android Debug Bridge command-line tool.
+## 5. Enable ADB & Connect to Your PC
+
+1. Launch **Tata Play ADB Enabler** from the app drawer.
+2. Select **1. Force ADB ON** using the remote D-pad.
+3. Verify the live status banner updates to `SYSTEM ADB: ENABLED (1)`.
+4. Connect the **USB-A male-to-male cable** between your PC and the set-top box.
+5. On your PC, run:
 
 ```bash
 adb devices
 ```
 
-If the device displays an authorization prompt, approve the connection where supported.
+6. Approve the **Allow USB debugging** RSA key prompt on the TV screen (check *Always allow from this computer* if desired).
 
-### 5. Disable ADB Debugging
+## 6. Disable ADB & Reboot Behaviour
 
-1. Open Tata Play ADB Enabler.
-2. Select **Disable ADB**.
-3. Verify that ADB access is no longer available.
+- Select **2. Force ADB OFF** inside the app when you are done debugging.
+- On reboot, `Settings.Global.adb_enabled` returns to `0` (disabled) by default, so you must re-enable it via the app after a restart if needed.
 
-### 6. Reboot Behaviour
+## 7. Troubleshooting
 
-ADB is designed to remain disabled by default after a device reboot, according to the project's intended behaviour.
+- **`adb devices` shows nothing:**
+  - Confirm **Change USB Mode** is set to **Client** (Step 4), not **Host**.
+  - Verify the live badge in the app reads `SYSTEM ADB: ENABLED (1)`.
+  - Ensure you are using a data-capable USB-A male-to-male cable (not a charge-only cable) and try another USB port on the PC.
+- **App dispatches broadcast but `adb_enabled` stays `0`:**
+  - Confirm you are running compatible firmware on `usw4026tat` and that the operator launcher (`tv.accedo.studio.paytv.tatasky`) has not been disabled or removed.
+- **Installation blocked:**
+  - Enable *Install unknown apps* permission for your file manager in Android Security settings.
 
-### 7. Troubleshooting
+## 8. Disclaimer
 
-**Device not detected by ADB**
-
-- Check the USB cable and connection.
-- Verify that the workstation has ADB installed.
-- Try another USB port.
-- Check whether the ADB service is enabled on the set-top box.
-
-**Application does not enable ADB**
-
-- Verify device compatibility.
-- Restart the application.
-- Check whether the required system components are available in the device firmware.
-
-**Installation blocked**
-
-- Verify that the APK is compatible with the device.
-- Check the Android security settings for permission to install applications from the selected source.
-
-### 8. Disclaimer
-
-This project is intended for educational purposes, Android development, security research, and device interoperability.
-
-Use it only on hardware you own or are authorized to administer. Enabling debugging can expose device functionality and should be done responsibly.
+Use only on devices you own or are authorized to administer. Leaving ADB enabled exposes privileged debugging access, so disable it when not in use.
