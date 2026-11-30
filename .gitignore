@@ -1,0 +1,24 @@
+# Android / Java build artifacts
+app/bin/
+app/gen/
+app/out/
+app/intermediate.apk
+app/aligned.apk
+dist/
+*.class
+*.dex
+*.idsig
+
+# Signing keys (never commit keystores)
+*.keystore
+*.jks
+
+# IDE & OS metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
