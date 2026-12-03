@@ -1,10 +1,10 @@
 # Installation & Usage Guide
 
-A guide on how to install and use **Tata Play ADB Enabler** on a compatible Tata Play Binge+ Android TV set-top boxes.
+This guide explains how to install and use **Tata Sky ADB Enabler** on a compatible Tata Sky Binge+ Android TV set-top box.
 
 ## 1. Requirements
 
-- **Device:** Tata Play Binge+ (`Technicolor usw4026tat`, Android 11 / API 30)
+- **Device:** Tata Sky Binge+ (`Technicolor usw4026tat`, Android 11 / API 30)
 - **Hardware:**
   - A USB flash drive (for initial sideloading)
   - A **USB-A male-to-male cable** to connect the set-top box to your workstation
@@ -42,7 +42,7 @@ By default, the USB port operates in **Host** mode (for flash drives). You must 
 
 ## 5. Enable ADB & Connect to Your PC
 
-1. Launch **Tata Play ADB Enabler** from the app drawer.
+1. Launch **Tata Sky ADB Enabler** from the app drawer.
 2. Select **1. Force ADB ON** using the remote D-pad.
 3. Verify the live status banner updates to `SYSTEM ADB: ENABLED (1)`.
 4. Connect the your PC and the set-top box.
@@ -64,7 +64,7 @@ adb devices
 - **`adb devices` shows nothing:**
   - Confirm **Change USB Mode** is set to **Client** (Step 4), not **Host**.
   - Verify the live badge in the app reads `SYSTEM ADB: ENABLED (1)`.
-  - Ensure you are using a data-capable USB cable (not a charge-only cable) and try another USB port on the PC and Setup-box as well.
+  - Ensure you are using a data-capable USB-A male-to-male cable (not a charge-only cable) and try another USB port on the PC.
 - **App dispatches broadcast but `adb_enabled` stays `0`:**
   - Confirm you are running compatible firmware on `usw4026tat` and that the operator launcher (`tv.accedo.studio.paytv.tatasky`) has not been disabled or removed.
 - **Installation blocked:**
@@ -72,4 +72,8 @@ adb devices
 
 ## 8. Disclaimer
 
-**This project is intended strictly for educational and research purposes only. Use it only on devices you own or have explicit authorization to administer. Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.**
+This is an independent community project and is not affiliated with, endorsed by, or supported by Tata sky/play, Google.
+
+This project is intended strictly for educational and research purposes only. Use it only on hardware you own or are explicitly authorized to administer.
+
+Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.
