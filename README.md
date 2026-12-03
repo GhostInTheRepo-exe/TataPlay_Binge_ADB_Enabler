@@ -58,4 +58,4 @@ This is an independent community project and is not affiliated with, endorsed by
 
 This project is intended strictly for educational and research purposes only. Use it only on hardware you own or are explicitly authorized to administer.
 
-Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.
+Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions.
