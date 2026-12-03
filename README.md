@@ -21,25 +21,25 @@ On the Tata Play Binge+ (`usw4026tat`), the standard **USB Debugging** toggle in
 | Model | Technicolor `usw4026tat` |
 | Operating System | Android 11 (API Level 30) |
 | App Package | `com.tataplay.adbtrigger` |
-| Source Version | v5.3 (`TataPlayAdbTrigger.apk` in repo root is prebuilt v5.2) |
+| App Version | 1.0 |
 
 ## Repository Layout
 
 ```text
-.
+
 ├── app/
 │   ├── AndroidManifest.xml
 │   ├── compile_and_package.py
 │   └── src/com/tataplay/adbtrigger/MainActivity.java
-├── Instruction.md
+├── Installation.md
 ├── TECHNICAL_DETAILS.md
-├── TataPlayAdbTrigger.apk   # Prebuilt v5.2 binary
+├── TataPlayAdbTrigger.apk   # Prebuilt v1.0 binary (V1.0 release)
 └── LICENSE
 ```
 
 ## Documentation
 
-- **Setup & Usage:** See [Instruction.md](Instruction.md) for sideloading, **mandatory USB Client mode** setup, USB-A cable connection, and troubleshooting.
+- **Setup & Usage:** See [Installation.md](Installation.md) for sideloading, **mandatory USB Client mode** setup, USB-A cable connection, and troubleshooting.
 - **Architecture & IPC Details:** See [TECHNICAL_DETAILS.md](TECHNICAL_DETAILS.md) for the broadcast gateway, system components, and security notes.
 
 ## Building from Source
@@ -52,6 +52,10 @@ python3 app/compile_and_package.py
 
 The signed APK is written to `dist/TataPlayAdbTrigger.apk` (pass `-o <path>` to customize).
 
-## Disclaimer
+## License & Disclaimer
 
-This is an independent community project and is not affiliated with, endorsed by, or supported by Tata Play, Technicolor, or Google. Use only on hardware you own or are authorized to administer.
+This is an independent community project and is not affiliated with, endorsed by, or supported by Tata Play, Technicolor, or Google.
+
+This project is intended strictly for educational and research purposes only. Use it only on hardware you own or are explicitly authorized to administer.
+
+Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.
