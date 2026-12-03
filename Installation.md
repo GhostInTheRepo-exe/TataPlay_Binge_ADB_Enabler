@@ -1,6 +1,6 @@
 # Installation & Usage Guide
 
-This guide explains how to install and use **Tata Play ADB Enabler** on a compatible Tata Play Binge+ Android TV set-top box.
+A guide on how to install and use **Tata Play ADB Enabler** on a compatible Tata Play Binge+ Android TV set-top boxes.
 
 ## 1. Requirements
 
@@ -14,31 +14,38 @@ This guide explains how to install and use **Tata Play ADB Enabler** on a compat
 
 ## 2. Obtain the APK
 
-- Check [GitHub Releases](https://github.com/GhostInTheRepo-exe/TataPlay_Binge_ADB_Enabler/releases) for the latest release APK, or download `TataPlayAdbTrigger.apk` from the repository root.
-- Alternatively, build from source using `python3 app/compile_and_package.py`.
+Download `TataPlayAdbTrigger.apk` from [GitHub Releases](https://github.com/GhostInTheRepo-exe/TataPlay_Binge_ADB_Enabler/releases) (or from the repository root), or build it from source using `python3 app/compile_and_package.py`.
+
+You can verify the prebuilt `v1.0` APK checksum (`V1.0` release) before installing:
+
+```bash
+sha256sum TataPlayAdbTrigger.apk
+# Expected: a7bf925983379691b5db39a578aa99a343cc8ed2478978c84d3f83bce067e65b
+```
 
 ## 3. Sideload the Application
 
 1. Copy `TataPlayAdbTrigger.apk` onto a USB flash drive.
 2. Plug the flash drive into the set-top box (while USB mode is still in its default **Host** mode).
-3. Open a file manager on the set-top box, select the APK, and allow installation from unknown sources if prompted.
+3. Open a file manager on the set-top box, select `TataPlayAdbTrigger.apk`, and grant *Install unknown apps* permission if prompted (`Settings -> Device Preferences -> Security & restrictions -> Unknown sources`).
 4. Complete the installation.
 
-## 4. Switch USB Mode to Client (Required for PC Connection)
+## 4. Enable Developer Options & Switch USB Mode to Client
 
-By default, the USB port operates in **Host** mode (for flash drives). You must switch it to **Client** mode before your PC can detect the box over ADB:
+By default, the USB port operates in **Host** mode (for flash drives). You must switch it to **Client** mode before your PC can detect the set-top box over ADB:
 
-1. Open **Settings** -> **Device Preferences** -> **Developer Options**.
-2. Locate **Change USB Mode** and set it to **Client** (`persist.sys.usb.config.mode = client`).
+1. If **Developer Options** is not yet visible, go to **Settings -> Device Preferences -> About** and click **Build** 7 times until *"You are now a developer!"* appears.
+2. Open **Settings -> Device Preferences -> Developer Options**.
+3. Locate **Change USB Mode** and set it to **Client** (`persist.sys.usb.config.mode = client`).
 
-*(If you need to read USB flash drives again later, switch this setting back to **Host**.)*
+*(If you need to read USB flash drives again later, switch **Change USB Mode** back to **Host**.)*
 
 ## 5. Enable ADB & Connect to Your PC
 
 1. Launch **Tata Play ADB Enabler** from the app drawer.
 2. Select **1. Force ADB ON** using the remote D-pad.
 3. Verify the live status banner updates to `SYSTEM ADB: ENABLED (1)`.
-4. Connect the **USB-A male-to-male cable** between your PC and the set-top box.
+4. Connect the your PC and the set-top box.
 5. On your PC, run:
 
 ```bash
@@ -50,14 +57,14 @@ adb devices
 ## 6. Disable ADB & Reboot Behaviour
 
 - Select **2. Force ADB OFF** inside the app when you are done debugging.
-- On reboot, `Settings.Global.adb_enabled` returns to `0` (disabled) by default, so you must re-enable it via the app after a restart if needed.
+- On reboot, `Settings.Global.adb_enabled` resets to `0` (disabled) by default, so you must re-enable it via the app after a restart if needed.
 
 ## 7. Troubleshooting
 
 - **`adb devices` shows nothing:**
   - Confirm **Change USB Mode** is set to **Client** (Step 4), not **Host**.
   - Verify the live badge in the app reads `SYSTEM ADB: ENABLED (1)`.
-  - Ensure you are using a data-capable USB-A male-to-male cable (not a charge-only cable) and try another USB port on the PC.
+  - Ensure you are using a data-capable USB cable (not a charge-only cable) and try another USB port on the PC and Setup-box as well.
 - **App dispatches broadcast but `adb_enabled` stays `0`:**
   - Confirm you are running compatible firmware on `usw4026tat` and that the operator launcher (`tv.accedo.studio.paytv.tatasky`) has not been disabled or removed.
 - **Installation blocked:**
@@ -65,4 +72,4 @@ adb devices
 
 ## 8. Disclaimer
 
-Use only on devices you own or are authorized to administer. Leaving ADB enabled exposes privileged debugging access, so disable it when not in use.
+**This project is intended strictly for educational and research purposes only. Use it only on devices you own or have explicit authorization to administer. Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.**
