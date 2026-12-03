@@ -1,10 +1,10 @@
-# TataPlay Binge ADB Enabler
+# TataSky Binge ADB Enabler
 
-An Android TV utility and technical write-up for toggling Android Debug Bridge (ADB) debugging on the **Tata Play Binge+** Android TV set-top box (**Technicolor `usw4026tat`**, Android 11 / API 30).
+An Android TV utility and technical write-up for toggling Android Debug Bridge (ADB) debugging on the **Tata Sky Binge+** Android TV set-top box (**Technicolor `usw4026tat`**, Android 11 / API 30).
 
 ## Overview
 
-On the Tata Play Binge+ (`usw4026tat`), the standard **USB Debugging** toggle inside Android Developer Options is greyed out and locked by OEM firmware configuration. This project documents the system IPC mechanism that still manages ADB state on the device and provides a lightweight Android TV app (`com.tataplay.adbtrigger`) to toggle and monitor `Settings.Global.adb_enabled` using a TV remote.
+On the Tata Sky Binge+ (`usw4026tat`), the standard **USB Debugging** toggle inside Android Developer Options is greyed out and locked by OEM firmware configuration. This project documents the system IPC mechanism that still manages ADB state on the device and provides a lightweight Android TV app (`com.tataplay.adbtrigger`) to toggle and monitor `Settings.Global.adb_enabled` using a TV remote.
 
 ## Features
 
@@ -17,7 +17,7 @@ On the Tata Play Binge+ (`usw4026tat`), the standard **USB Debugging** toggle in
 
 | Component | Specification |
 |---|---|
-| Device | Tata Play Binge+ |
+| Device | Tata Sky Binge+ |
 | Model | Technicolor `usw4026tat` |
 | Operating System | Android 11 (API Level 30) |
 | App Package | `com.tataplay.adbtrigger` |
@@ -52,10 +52,12 @@ python3 app/compile_and_package.py
 
 The signed APK is written to `dist/TataPlayAdbTrigger.apk` (pass `-o <path>` to customize).
 
-## License & Disclaimer
+## Disclaimer
 
-This is an independent community project and is not affiliated with, endorsed by, or supported by Tata Play, Technicolor, or Google.
+
+
+This is an independent community project and is not affiliated with, endorsed by, or supported by Tata Sky/Play Google.
 
 This project is intended strictly for educational and research purposes only. Use it only on hardware you own or are explicitly authorized to administer.
 
-Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions.
+Enabling ADB provides access to device debugging capabilities and may expose sensitive system functions. Always disable ADB when it is not in use.
